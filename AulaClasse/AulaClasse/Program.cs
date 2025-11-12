@@ -8,36 +8,33 @@ using System.Threading.Tasks;
 
 namespace AulaClasse
 {
-    internal class Program
-    {
-        static void Main(string[] args)
+    // Programa principal
+  
+        public class Program
         {
-            ContaBancaria contabancaria = new ContaBancaria();
-            Console.WriteLine("Digite o valor do seu saldo");
-            contabancaria.Saldo = Convert.ToDouble(Console.ReadLine());
-            
-
-            while(contabancaria.Saldo < 0 )
+            public static void Main(string[] args)
             {
-                Console.WriteLine("Digite o valor do seu saldo ");
-                contabancaria.Saldo = Convert.ToDouble(Console.ReadLine());
+                Poupanca contaPoupanca = new Poupanca("001", "12345-6", "Maria Silva");
+                Corrente contaCorrente = new Corrente("001", "98765-4", "João Souza");
 
+                double valorSaque = 1000.00;
+                double valorLiquidoPoupanca = contaPoupanca.CalcularImposto(valorSaque);
+                double valorLiquidoCorrente = contaCorrente.CalcularImposto(valorSaque);
+
+                Console.WriteLine("--- Sistema Bancário ---");
+                Console.WriteLine($"Titular: {contaPoupanca.nomeTitular}");
+                Console.WriteLine($"Tipo de Conta: Poupança");
+                Console.WriteLine($"Valor Líquido após saque: R$ {valorLiquidoPoupanca}");
+
+                Console.WriteLine($"Titular: {contaCorrente.nomeTitular}");
+                Console.WriteLine($"Tipo de Conta: Corrente");
+                Console.WriteLine($"Valor Líquido após saque: R$ {valorLiquidoCorrente}");
             }
-            Console.WriteLine("Digite o var do seu deposito");
-            double valor = Convert.ToDouble(Console.ReadLine());
-            contabancaria.Depositar(valor);
-
-            Console.WriteLine("Digite o valor do seu saque");
-            double valorSacar = Convert.ToDouble(Console.ReadLine());
-            contabancaria.Sacar(valorSacar);
-
-            contabancaria.ExibirInformacoes();
-
         }
 
 
     }
 
-}
+
 
 
